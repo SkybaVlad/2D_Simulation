@@ -94,3 +94,6 @@ Sheep eat grass, wolves eat sheep, and boars can eat both plant food and sheep. 
 | `color` | The RGB color of the food square or animal circle. |
 
 The model uses the names in these dictionaries to make feeding and reproduction decisions. For example, a boar with an adjacent berry patch and an adjacent sheep can choose either as a meal. Restart the app after editing `config.py` to load the new settings.
+
+Example
+<img width="940" height="847" alt="image" src="https://github.com/user-attachments/assets/4fdba546-07db-4930-872b-889725a58086" />

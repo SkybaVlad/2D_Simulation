@@ -95,5 +95,8 @@ Sheep eat grass, wolves eat sheep, and boars can eat both plant food and sheep. 
 
 The model uses the names in these dictionaries to make feeding and reproduction decisions. For example, a boar with an adjacent berry patch and an adjacent sheep can choose either as a meal. Restart the app after editing `config.py` to load the new settings.
 
-Example
-<img width="940" height="847" alt="image" src="https://github.com/user-attachments/assets/4fdba546-07db-4930-872b-889725a58086" />
+## Simulation at tick 10
+
+In this run, the grid shows 25 sheep (cream circles) and 162 patches of grass (green squares). One sheep near the right edge is standing on grass.
+
+<img width="940" height="847" alt="2D Ecosystem running at tick 10. Sheep and grass are scattered across a 30-by-20 grid, with population counts and keyboard controls below." src="https://github.com/user-attachments/assets/4fdba546-07db-4930-872b-889725a58086" />

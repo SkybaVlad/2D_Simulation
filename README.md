@@ -116,3 +116,6 @@ For a rule that runs every tick, add a method to `Ecosystem` and call it from `s
 In this run, the grid shows 25 sheep (cream circles) and 162 patches of grass (green squares). One sheep near the right edge is standing on grass.
 
 <img width="940" height="847" alt="2D Ecosystem running at tick 10. Sheep and grass are scattered across a 30-by-20 grid, with population counts and keyboard controls below." src="https://github.com/user-attachments/assets/4fdba546-07db-4930-872b-889725a58086" />
+
+<img width="952" height="860" alt="image" src="https://github.com/user-attachments/assets/b43a772a-96c3-460b-a342-7205c122c704" />
+

@@ -71,7 +71,9 @@ Births add animals, and predation removes them. The default configuration contai
 Edit `config.py`. Put food keys in `foods` and animal species keys in `prey`. Add entries like these after the existing dictionaries:
 
 ```python
-FOODS["berries"] = FoodType((191, 110, 153), 0.008, 0.12)
+FOODS["berries"] = FoodType(
+    color=(191, 110, 153), growth_probability=0.008, initial_probability=0.12,
+)
 
 SPECIES["wolf"] = Species(
     color=(220, 140, 90), initial_count=2, birth_probability=0.02,
@@ -94,6 +96,14 @@ Sheep eat grass, wolves eat sheep, and boars can eat both plant food and sheep. 
 | `color` | The RGB color of the food square or animal circle. |
 
 The model uses the names in these dictionaries to make feeding and reproduction decisions. For example, a boar with an adjacent berry patch and an adjacent sheep can choose either as a meal. Restart the app after editing `config.py` to load the new settings.
+
+The app automatically draws new foods and species and adds their counts to the legend. To let sheep eat berries too, change the existing sheep entry to use `foods=("grass", "berries")`.
+
+## Add terrain or new rules
+
+For an obstacle such as a rock, store blocked positions separately from food in `Ecosystem` in `ecosystem.py`. Exclude those cells when placing animals, growing food, moving, and choosing birth locations. Draw the rocks in `EcosystemApp.draw()` in `main.py`.
+
+For a rule that runs every tick, add a method to `Ecosystem` and call it from `step()`. Order matters. For example, checking hunger after movement and before breeding would let animals eat before the check and keep animals that starve from reproducing. This would also require tracking energy on each `Animal`.
 
 ## Simulation at tick 10
 

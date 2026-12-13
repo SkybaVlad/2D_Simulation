@@ -68,21 +68,27 @@ Births add animals, and predation removes them. The default configuration contai
 
 ## Add species and food
 
-Edit `config.py`. Put food keys in `foods` and animal species keys in `prey`. Add entries like these after the existing dictionaries:
+In `config.py`, **add each new entry inside the braces of the existing dictionary**. Add food types to `FOODS` and animal species to `SPECIES`. Keep the existing entries and separate entries with commas. You don't need to create another dictionary.
+
+This example adds berries, wolves, and boars alongside grass and sheep. In each species' diet, use food names in `foods` and animal species names in `prey`.
 
 ```python
-FOODS["berries"] = FoodType(
-    color=(191, 110, 153), growth_probability=0.008, initial_probability=0.12,
-)
+FOODS = {
+    "grass": FoodType(color=(83, 145, 91), growth_probability=0.015,
+                      initial_probability=0.45),
+    "berries": FoodType(color=(191, 110, 153), growth_probability=0.008,
+                        initial_probability=0.12),
+}
 
-SPECIES["wolf"] = Species(
-    color=(220, 140, 90), initial_count=2, birth_probability=0.02,
-    prey=("sheep",),
-)
-SPECIES["boar"] = Species(
-    color=(206, 167, 117), initial_count=3, birth_probability=0.03,
-    foods=("grass", "berries"), prey=("sheep",),
-)
+SPECIES = {
+    "sheep": Species(color=(255, 245, 222), initial_count=24,
+                     birth_probability=0.07, foods=("grass",)),
+    "wolf": Species(color=(220, 140, 90), initial_count=2,
+                    birth_probability=0.02, prey=("sheep",)),
+    "boar": Species(color=(206, 167, 117), initial_count=3,
+                    birth_probability=0.03, foods=("grass", "berries"),
+                    prey=("sheep",)),
+}
 ```
 
 Sheep eat grass, wolves eat sheep, and boars can eat both plant food and sheep. Use probabilities from `0.0` to `1.0`. For a defense demo, set the sheep birth probability to `1.0` and step through a few ticks to observe births.
